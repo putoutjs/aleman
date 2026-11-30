@@ -8,7 +8,7 @@
 >
 > **"The way of the warrior is found in death."**
 >
-> **はがくれ』**
+> **『はがくれ』**
 >
 > Yamamoto Tsunetomo, Hagakure
 
