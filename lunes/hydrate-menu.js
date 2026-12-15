@@ -132,10 +132,10 @@ export const hydrateMenu = (elementName, {hydrateElement, options, menu}) => {
     });
     
     hydrateElement.addEventListener('click', (event) => {
-        const label = event.target.closest('label[data-menu-path]');
+        const item = event.target.closest('[data-menu-path]');
         
-        if (label)
-            runItem(label.dataset.menuPath);
+        if (item)
+            runItem(item.dataset.menuPath);
     });
     
     globalThis.addEventListener('click', (event) => {

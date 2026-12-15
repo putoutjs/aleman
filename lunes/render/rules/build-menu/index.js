@@ -75,7 +75,9 @@ const createMenuItem = (path, {icon} = {}) => {
             children.push(jsxText('\n'));
         }
         
-        const submenu = createSubmenu(valuePath, {icon});
+        const submenu = createSubmenu(valuePath, {
+            icon,
+        });
         
         submenu.children[3].children = [
             jsxText('\n'),
@@ -89,7 +91,7 @@ const createMenuItem = (path, {icon} = {}) => {
     const classIcon = createIconClass(path, icon);
     
     const node = template.ast.fresh(`
-        <li data-name="menu-item" className="menu-item${classIcon}${classSelected}">
+        <li data-name="menu-item" className="menu-item${classIcon}${classSelected}" data-menu-path="${escapeAttribute(getMenuPath(path))}">
             <label data-menu-path="${escapeAttribute(getMenuPath(path))}">${name}</label>
         </li>
     `);
@@ -116,7 +118,7 @@ const createSubmenu = (path, {icon} = {}) => {
     const classIcon = icon ? ` icon ${getIconName(getKeyName(path.parentPath.node))}` : '';
     
     const node = template.ast.fresh(`
-        <li data-name="menu-item" className="menu-item${classIcon} menu-submenu${classSelected}${classShow}">
+        <li data-name="menu-item" className="menu-item${classIcon} menu-submenu${classSelected}${classShow}" data-menu-path="${escapeAttribute(getMenuPath(path))}">
             <label data-menu-path="${escapeAttribute(getMenuPath(path))}">${name}</label>
             <ul className="menu${menuHidden}"></ul>
         </li>
@@ -130,7 +132,9 @@ export const fix = (path, {options}) => {
     const {top, left} = position;
     
     if (isObjectProperty(path)) {
-        replaceWith(path, createMenuItem(path, {icon}));
+        replaceWith(path, createMenuItem(path, {
+            icon,
+        }));
         return;
     }
     

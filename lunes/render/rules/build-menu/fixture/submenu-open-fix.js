@@ -1,14 +1,14 @@
 <ul className="menu" style="left: 100px; top: 20px">
-    <li data-name="menu-item" className="menu-item">
+    <li data-name="menu-item" className="menu-item" data-menu-path="view">
         <label data-menu-path="view">view</label>
     </li>
-    <li data-name="menu-item" className="menu-item menu-submenu menu-item-selected menu-submenu-show">
+    <li data-name="menu-item" className="menu-item menu-submenu menu-item-selected menu-submenu-show" data-menu-path="new">
         <label data-menu-path="new">new</label>
         <ul className="menu">
-            <li data-name="menu-item" className="menu-item">
+            <li data-name="menu-item" className="menu-item" data-menu-path="new.file">
                 <label data-menu-path="new.file">file</label>
             </li>
-            <li data-name="menu-item" className="menu-item">
+            <li data-name="menu-item" className="menu-item" data-menu-path="new.directory">
                 <label data-menu-path="new.directory">directory</label>
             </li>
         </ul>
