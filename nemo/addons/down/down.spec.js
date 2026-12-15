@@ -2,7 +2,9 @@ import {test} from 'supertape';
 import {listener} from './down.js';
 import {createState, updateState} from '../../state/state.js';
 
+const isSelected = ({selected}) => selected;
 const noop = () => {};
+
 const menu = {
     New: {
         File: noop,
@@ -35,7 +37,7 @@ for (const infiniteScroll of [false, true]) {
         t.deepEqual({
             index: result.index,
             submenuIndex: result.submenuIndex,
-            selected: result.items[0].submenu.items.map(({selected}) => selected),
+            selected: result.items[0].submenu.items.map(isSelected),
         }, expected);
         t.end();
     });

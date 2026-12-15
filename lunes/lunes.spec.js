@@ -6,6 +6,9 @@ import {
 import {createMenu} from './lunes.js';
 import {importmap} from './importmap.js';
 
+const isAlemanNotHydrate = (name) => name.startsWith('aleman-') && !name.includes('hydrate');
+const isAlemanImportMapDataset = ({dataset}) => dataset.name === 'aleman-importmap';
+const extractId = ({dataset}) => dataset.name;
 const noop = () => {};
 
 const setup = () => {
@@ -21,7 +24,7 @@ const setup = () => {
     };
 };
 
-const names = (document) => document.elements.map(({dataset}) => dataset.name);
+const names = (document) => document.elements.map(extractId);
 
 test('lunes: createMenu: returns show and hide', async (t) => {
     const {uninstall} = setup();
@@ -69,7 +72,7 @@ test('lunes: createMenu: the import map contains putout', async (t) => {
         hello: noop,
     });
     
-    const script = document.elements.find(({dataset}) => dataset.name === 'aleman-importmap');
+    const script = document.elements.find(isAlemanImportMapDataset);
     
     uninstall();
     const result = JSON.parse(script.innerHTML);
@@ -90,7 +93,7 @@ test('lunes: createMenu: the second menu reuses the import map and the style', a
     });
     
     uninstall();
-    const result = names(document).filter((name) => name.startsWith('aleman-') && !name.includes('hydrate'));
+    const result = names(document).filter(isAlemanNotHydrate);
     
     const expected = [
         'aleman-importmap',

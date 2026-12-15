@@ -12,9 +12,11 @@ const openBundlePage = async (page, url) => {
         if (hostname === 'localhost')
             return route.continue();
         
-        errors.push(`Unexpected remote request: ${route
+        const endpoint = route
             .request()
-            .url()}`);
+            .url();
+        
+        errors.push(`Unexpected remote request: ${endpoint}`);
         
         return route.abort();
     });

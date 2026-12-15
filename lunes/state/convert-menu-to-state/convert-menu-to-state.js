@@ -2,9 +2,13 @@ const {entries} = Object;
 const isObject = (a) => a && typeof a === 'object';
 const isIdentifier = (a) => /^[a-z_$][\w$]*$/i.test(a);
 
-const quote = (a) => `'${a
-    .replaceAll('\\', '\\\\')
-    .replaceAll(`'`, `\\'`)}'`;
+const quote = (a) => {
+    const replaceAllChain = a
+        .replaceAll('\\', '\\\\')
+        .replaceAll(`'`, `\\'`);
+    
+    return `'${replaceAllChain}'`;
+};
 
 const getKey = (a) => isIdentifier(a) ? a : quote(a);
 

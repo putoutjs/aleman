@@ -5,6 +5,7 @@ import {
 } from './fixture/fake-dom.js';
 import {createBundleMenu} from './create-bundle-menu.js';
 
+const isTextContent = ({textContent}) => textContent;
 const noop = () => {};
 
 test('lunes: createBundleMenu: adds the style once and hydrates', (t) => {
@@ -24,7 +25,7 @@ test('lunes: createBundleMenu: adds the style once and hydrates', (t) => {
         hello: noop,
     });
     
-    const styles = doc.document.elements.filter(({textContent}) => textContent);
+    const styles = doc.document.elements.filter(isTextContent);
     
     win.uninstall();
     doc.uninstall();

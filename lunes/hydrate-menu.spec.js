@@ -8,6 +8,8 @@ import {
     notLabel,
 } from './fixture/fake-dom.js';
 
+const extractIdAlt2 = ([name]) => name;
+
 const noop = () => {};
 
 const create = async (options = {}, overrides = {}, windowOptions = {}) => {
@@ -403,7 +405,7 @@ test('lunes: hydrate: hooks: beforeShow returns false: the menu is not shown', a
     
     t.deepEqual({
         html: ctx.element.innerHTML,
-        calls: calls.map(([name]) => name),
+        calls: calls.map(extractIdAlt2),
     }, expected);
     t.end();
 });
@@ -476,7 +478,7 @@ test('lunes: hydrate: hooks: hide: beforeHide, beforeClose, afterHide in order',
         'afterHide',
     ];
     
-    t.deepEqual(calls.map(([name]) => name), expected);
+    t.deepEqual(calls.map(extractIdAlt2), expected);
     t.end();
 });
 
@@ -610,7 +612,7 @@ test('lunes: hydrate: hooks: Escape goes through the hide hooks', async (t) => {
         'afterHide',
     ];
     
-    t.deepEqual(calls.map(([name]) => name), expected);
+    t.deepEqual(calls.map(extractIdAlt2), expected);
     t.end();
 });
 
@@ -631,7 +633,7 @@ test('lunes: hydrate: hooks: click outside goes through the hide hooks', async (
         'afterHide',
     ];
     
-    t.deepEqual(calls.map(([name]) => name), expected);
+    t.deepEqual(calls.map(extractIdAlt2), expected);
     t.end();
 });
 

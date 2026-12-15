@@ -1,6 +1,8 @@
 import {test} from 'supertape';
 import {commands} from './commands.js';
 
+const createSubmenuSelected = ({submenu}) => submenu && submenu.items.map(({selected}) => selected);
+
 const createState = (items, overrides = {}) => ({
     index: -1,
     submenuIndex: -1,
@@ -22,7 +24,7 @@ const createResult = (state) => ({
     command: state.command,
     selected: state.items.map(({selected}) => selected),
     submenus: state.items.map(({submenu}) => submenu?.show),
-    submenuSelected: state.items.map(({submenu}) => submenu && submenu.items.map(({selected}) => selected)),
+    submenuSelected: state.items.map(createSubmenuSelected),
 });
 
 const createItems = (submenu) => ({

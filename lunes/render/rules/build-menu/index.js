@@ -5,6 +5,10 @@ import {
 } from 'putout';
 import {getKeyName} from '../../../state/transformer/rules/cursor.js';
 
+const createMenuItemProp = (icon) => (property) => createMenuItem(property, {
+    icon,
+});
+
 const {
     isExpressionStatement,
     isObjectProperty,
@@ -70,7 +74,7 @@ const createMenuItem = (path, {icon} = {}) => {
         const objectPath = valuePath.get('elements').at(-1);
         const children = [];
         
-        for (const prop of objectPath.get('properties').map((property) => createMenuItem(property, {icon}))) {
+        for (const prop of objectPath.get('properties').map(createMenuItemProp(icon))) {
             children.push(prop);
             children.push(jsxText('\n'));
         }

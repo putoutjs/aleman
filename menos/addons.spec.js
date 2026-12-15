@@ -7,6 +7,8 @@ import * as up from './up.js';
 import * as gg from './gg.js';
 import {filter as enterFilter} from './enter.js';
 
+const isIndexLast = (sequence) => (key, index) => index === sequence.length - 1;
+
 for (const [name, addon, key, sequence] of [[
     'down',
     down,
@@ -47,7 +49,7 @@ for (const [name, addon, key, sequence] of [[
             }));
         }
         
-        const expected = sequence.map((key, index) => index === sequence.length - 1);
+        const expected = sequence.map(isIndexLast(sequence));
         
         t.deepEqual(result, expected);
         t.end();
