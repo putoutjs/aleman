@@ -97,6 +97,7 @@ export const listener = ({state, options}) => {
         insideSubmenu,
         submenuIndex,
     } = state;
+    
     const {menu, infiniteScroll} = options;
     const n = Object.keys(menu).length - 1;
     
