@@ -6,6 +6,7 @@
 .*
 
 eslint.config.*
+architecture.md
 
 test
 coverage
