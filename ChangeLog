@@ -1,3 +1,17 @@
+2026.12.15, v2.2.2
+
+fix:
+- 16d1ecb lunes: menu item click area
+- f2b7266 lunes: fixture and example: early return instead of optional chaining
+- 98c6c95 lunes: engine: split listen and the iterator into two variables
+- 7239a55 lunes: compiler: destructure overrides at the start of the body
+- 7555958 lunes: compiler: early return instead of optional chaining
+
+feature:
+- f0b3f17 lunes: apply type checker
+- f14e54c aleman: eslint-plugin-putout v32.0.0
+- 8c13997 lunes: add README
+
 2026.11.07, v2.2.1
 
 fix:
