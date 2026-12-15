@@ -698,6 +698,7 @@ test('lunes: hydrate: hooks: beforeShow returns false: the shown menu hides with
         isHidden(ctx),
         names,
     ];
+    
     const expected = [
         true,
         ['afterShow'],

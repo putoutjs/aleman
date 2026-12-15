@@ -16,6 +16,7 @@ test('nemo: addons: j', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 1,
         state,
@@ -37,6 +38,7 @@ test('nemo: addons: j: no selection', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 1,
         state,
@@ -60,6 +62,7 @@ test('nemo: addons: j: count', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 2,
         state,
@@ -81,6 +84,7 @@ test('nemo: addons: j: last', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 1,
         state,

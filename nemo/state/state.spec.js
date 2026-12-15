@@ -537,6 +537,7 @@ test('state: updateState: reset clears selection and submenus', (t) => {
     
     state.insideSubmenu = true;
     const result = updateState('reset', state);
+    
     const expected = {
         index: -1,
         submenuIndex: -1,

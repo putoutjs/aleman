@@ -27,9 +27,11 @@ const createConfig = (filename, entry, external = false) => ({
             type: 'asset/source',
         }],
     },
-    plugins: [new rspack.optimize.LimitChunkCountPlugin({
-        maxChunks: 1,
-    })],
+    plugins: [
+        new rspack.optimize.LimitChunkCountPlugin({
+            maxChunks: 1,
+        }),
+    ],
     externalsType: 'module',
     externals: external ? {
         'putout': 'putout',

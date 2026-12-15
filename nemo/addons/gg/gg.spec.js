@@ -16,6 +16,7 @@ test('nemo: addons: gg', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
     });
@@ -36,6 +37,7 @@ test('nemo: addons: gg: no selection', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
     });
@@ -58,6 +60,7 @@ test('nemo: addons: gg: submenu', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
     });

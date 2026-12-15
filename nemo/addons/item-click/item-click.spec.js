@@ -50,6 +50,7 @@ test('nemo: item-click: keydown leaves state unchanged', (t) => {
     const state = createState({
         menu,
     });
+    
     updateState('down', state);
     
     const expected = structuredClone(state);
@@ -96,9 +97,7 @@ for (const path of ['View', 'Upload.drive']) {
         await setTimeout(0);
         
         t.deepEqual(fn.args, [
-            
-            []
-            ,
+            [],
         ]);
         t.end();
     });

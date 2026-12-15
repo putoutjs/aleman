@@ -15,6 +15,7 @@ for (const infiniteScroll of [false, true]) {
         const state = createState({
             menu,
         });
+        
         updateState('down', state);
         updateState('right', state);
         
@@ -24,6 +25,7 @@ for (const infiniteScroll of [false, true]) {
                 infiniteScroll,
             },
         });
+        
         const expected = {
             index: 0,
             submenuIndex: 1,
@@ -42,6 +44,7 @@ for (const infiniteScroll of [false, true]) {
         const state = createState({
             menu,
         });
+        
         updateState('down', state);
         updateState('right', state);
         listener({

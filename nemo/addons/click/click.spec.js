@@ -56,6 +56,7 @@ test('nemo: click: clears selection and hides open submenu', (t) => {
         state,
         options: {},
     });
+    
     const expected = {
         ...createState({
             menu,

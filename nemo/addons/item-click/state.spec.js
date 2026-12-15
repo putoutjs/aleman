@@ -8,6 +8,7 @@ const activate = () => {
     const menu = {
         hello: noop,
     };
+    
     const state = createState({
         menu,
     });

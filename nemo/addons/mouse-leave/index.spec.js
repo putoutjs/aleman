@@ -11,6 +11,7 @@ const menu = {
         File: noop,
     },
 };
+
 const addon = createMouseEnter('menu');
 
 for (const type of ['keydown', 'mouseleave']) {
@@ -18,13 +19,16 @@ for (const type of ['keydown', 'mouseleave']) {
         const state = createState({
             menu,
         });
+        
         updateState('down', state, {
             count: 2,
         });
         updateState('right', state);
-        const expected = type === 'mouseleave' ? createState({
-            menu,
-        }) : structuredClone(state);
+        const expected = type === 'mouseleave'
+            ? createState({
+                menu,
+            })
+            : structuredClone(state);
         
         const result = emit(addon, {
             state,

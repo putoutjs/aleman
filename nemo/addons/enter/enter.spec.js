@@ -17,6 +17,7 @@ for (const command of ['hide', 'show']) {
             const state = createState({
                 menu,
             });
+            
             updateState('down', state, {
                 count,
             });
@@ -64,6 +65,7 @@ test('nemo: enter: opening submenu does not call beforeHide', (t) => {
     const state = createState({
         menu,
     });
+    
     updateState('down', state, {
         count: 2,
     });
@@ -91,6 +93,7 @@ for (const submenu of [false, true]) {
         } : {
             Upload: fn,
         };
+        
         const state = createState({
             menu,
         });
@@ -109,9 +112,7 @@ for (const submenu of [false, true]) {
         await setTimeout(0);
         
         t.deepEqual(fn.args, [
-            
-            []
-            ,
+            [],
         ]);
         t.end();
     });

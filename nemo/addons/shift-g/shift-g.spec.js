@@ -16,6 +16,7 @@ test('nemo: addons: shift-g', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
     });
@@ -36,6 +37,7 @@ test('nemo: addons: shift-g: no selection', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
     });
@@ -58,6 +60,7 @@ test('nemo: addons: shift-g: submenu', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
     });

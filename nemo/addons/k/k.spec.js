@@ -16,6 +16,7 @@ test('nemo: addons: k', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 1,
         state,
@@ -39,6 +40,7 @@ test('nemo: addons: k: count', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 2,
         state,
@@ -60,6 +62,7 @@ test('nemo: addons: k: first', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 1,
         state,
@@ -81,6 +84,7 @@ test('nemo: addons: k: infiniteScroll', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         count: 1,
         state,

@@ -1,9 +1,11 @@
 const {entries} = Object;
 const isObject = (a) => a && typeof a === 'object';
 const isIdentifier = (a) => /^[a-z_$][\w$]*$/i.test(a);
+
 const quote = (a) => `'${a
     .replaceAll('\\', '\\\\')
     .replaceAll(`'`, `\\'`)}'`;
+
 const getKey = (a) => isIdentifier(a) ? a : quote(a);
 
 export function convertMenuToState(menu, {submenu} = {}) {
