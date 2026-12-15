@@ -31,7 +31,8 @@
     "test:e2e": "madrun test:e2e",
     "test:e2e:bundle": "madrun test:e2e:bundle",
     "test:e2e:menu": "madrun test:e2e:menu",
-    "test:e2e:nemo": "madrun test:e2e:nemo"
+    "test:e2e:nemo": "madrun test:e2e:nemo",
+    "test:e2e:lunes": "madrun test:e2e:lunes"
   },
   "imports": {
     "#test": "./test/create-test.js",
