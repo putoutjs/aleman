@@ -65,6 +65,8 @@ jobs:
         run: bunx playwright test --project=nemo
       - name: E2E — menos
         run: bunx playwright test --project=menos
+      - name: E2E — lunes
+        run: bunx playwright test --project=lunes
   bundle:
     runs-on: ubuntu-latest
     steps:
