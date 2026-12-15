@@ -1,4 +1,4 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
 import {
     itemOf,
     setCursor,
@@ -6,11 +6,13 @@ import {
     isCursorPath,
 } from '../cursor.js';
 
-const {
-    isArrayExpression,
-    isExpressionStatement,
-    stringLiteral,
-} = types;
+const {stringLiteral} = types;
+const {createTypeChecker} = operator;
+
+const isLeavableSubmenu = createTypeChecker([
+    '-: -> !ArrayExpression',
+    '+: parentPath -> !ExpressionStatement',
+]);
 
 const submenuOf = (path) => itemOf(path).parentPath.parentPath;
 
@@ -23,7 +25,7 @@ export const include = () => [
 export const filter = (path, {options}) => {
     const array = submenuOf(path);
     
-    return isArrayExpression(array) && !isExpressionStatement(array.parentPath) && isCursorPath(path, options);
+    return isLeavableSubmenu(array) && isCursorPath(path, options);
 };
 
 export const fix = (path) => {

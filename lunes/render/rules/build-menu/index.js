@@ -20,9 +20,12 @@ const {
     replaceWith,
     removeClassName,
     setAttributeValue,
+    createTypeChecker,
 } = operator;
 
-const isOn = ({node}) => node.elements[0].value === 'on';
+const isOn = createTypeChecker([
+    ['+: node.elements.0.value', '=', 'on'],
+]);
 
 const isSelected = ({node}) => {
     if (isObjectProperty(node))

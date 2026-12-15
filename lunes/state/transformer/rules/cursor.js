@@ -1,7 +1,10 @@
 import {types, operator} from 'putout';
 
 const isUndefined = (a) => typeof a === 'undefined';
-const {remove} = operator;
+const {
+    remove,
+    createTypeChecker,
+} = operator;
 
 const {
     stringLiteral,
@@ -9,10 +12,15 @@ const {
     isIdentifier,
     identifier,
     isObjectProperty,
-    isExpressionStatement,
-    isNullLiteral,
     nullLiteral,
 } = types;
+
+const isRootArray = createTypeChecker([
+    '-: -> !ArrayExpression',
+    '+: parentPath -> ExpressionStatement',
+]);
+
+const isIdentifierOrNull = createTypeChecker(['Identifier', 'NullLiteral']);
 
 export const getKeyName = ({key}) => key.name || key.value;
 
@@ -65,9 +73,7 @@ export const prev = (item, {infiniteScroll}) => {
     return infiniteScroll ? siblings(item).at(-1) : item;
 };
 
-export const findRoot = (path) => path.findParent((current) => {
-    return isArrayExpression(current) && isExpressionStatement(current.parentPath);
-});
+export const findRoot = (path) => path.findParent(isRootArray);
 
 export const rootProperties = (root) => root.get('elements')
     .at(-1)
@@ -76,7 +82,7 @@ export const rootProperties = (root) => root.get('elements')
 export function setCursor(path) {
     const valuePath = path.get('value');
     
-    if (isIdentifier(valuePath) || isNullLiteral(valuePath)) {
+    if (isIdentifierOrNull(valuePath)) {
         path.node.value = stringLiteral('cursor');
         path.node.shorthand = false;
         
