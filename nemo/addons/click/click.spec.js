@@ -18,10 +18,14 @@ for (const command of ['hide', 'show']) {
         ['New', false],
     ]) {
         test(`nemo: click: filter: ${command}: ${path || 'outside'}`, (t) => {
-            const state = createState({menu});
+            const state = createState({
+                menu,
+            });
+            
             state.command = command;
             state.show = command === 'show';
             const getMenuPath = stub().returns(path);
+            
             const result = filter({
                 event: {},
                 state,
@@ -38,14 +42,24 @@ for (const command of ['hide', 'show']) {
 }
 
 test('nemo: click: clears selection and hides open submenu', (t) => {
-    const state = createState({menu});
+    const state = createState({
+        menu,
+    });
+    
     state.command = 'show';
-    updateState('down', state, {count: 2});
+    updateState('down', state, {
+        count: 2,
+    });
     updateState('right', state);
     
-    const result = listener({state, options: {}});
+    const result = listener({
+        state,
+        options: {},
+    });
     const expected = {
-        ...createState({menu}),
+        ...createState({
+            menu,
+        }),
         command: 'hide',
         show: false,
     };
@@ -55,13 +69,19 @@ test('nemo: click: clears selection and hides open submenu', (t) => {
 });
 
 test('nemo: click: beforeHide receives existing state before clearing', (t) => {
-    const state = createState({menu});
+    const state = createState({
+        menu,
+    });
+    
     state.command = 'show';
-    updateState('down', state, {count: 2});
+    updateState('down', state, {
+        count: 2,
+    });
     updateState('right', state);
     
     const expected = structuredClone(state);
     const calls = [];
+    
     const beforeHide = stub((current) => {
         calls.push({
             sameState: current === state,
@@ -69,7 +89,12 @@ test('nemo: click: beforeHide receives existing state before clearing', (t) => {
         });
     });
     
-    listener({state, options: {beforeHide}});
+    listener({
+        state,
+        options: {
+            beforeHide,
+        },
+    });
     
     t.deepEqual(calls, [{
         sameState: true,
@@ -77,4 +102,3 @@ test('nemo: click: beforeHide receives existing state before clearing', (t) => {
     }]);
     t.end();
 });
-

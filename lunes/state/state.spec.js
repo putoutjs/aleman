@@ -344,12 +344,14 @@ test('lunes: state: labels with spaces: cursor walks and returns', (t) => {
     const second = getCursorPath(commit('next'));
     const third = getCursorPath(commit('next'));
     const back = getCursorPath(commit('prev'));
+    
     const result = [
         first,
         second,
         third,
         back,
     ];
+    
     const expected = [
         'Upload To Cloud',
         '(Un)Select All',

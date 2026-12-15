@@ -6,25 +6,38 @@ const createConfig = (filename, entry, external = false) => ({
     mode: 'production',
     target: 'web',
     entry,
-    experiments: {outputModule: true},
+    experiments: {
+        outputModule: true,
+    },
     output: {
         path: outputPath,
         filename,
-        library: {type: 'module'},
+        library: {
+            type: 'module',
+        },
     },
     resolve: {
-        alias: {putout$: '@putout/bundle'},
+        alias: {
+            putout$: '@putout/bundle',
+        },
     },
     module: {
-        rules: [{test: /\.css$/, type: 'asset/source'}],
+        rules: [{
+            test: /\.css$/,
+            type: 'asset/source',
+        }],
     },
-    plugins: [new rspack.optimize.LimitChunkCountPlugin({maxChunks: 1})],
+    plugins: [new rspack.optimize.LimitChunkCountPlugin({
+        maxChunks: 1,
+    })],
     externalsType: 'module',
     externals: external ? {
         'putout': 'putout',
         '@putout/processor-html': '@putout/processor-html',
     } : {},
-    performance: {hints: false},
+    performance: {
+        hints: false,
+    },
 });
 
 export default [

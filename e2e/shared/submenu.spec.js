@@ -24,6 +24,7 @@ test.describe('submenu', () => {
         const submenu = menu
             .topMenu()
             .locator('li.menu-submenu > ul.menu');
+        
         await expect(submenu).toBeHidden();
         await menu.pressKey('ArrowRight');
         await expect(page.locator(SUBMENU_SHOWN)).toHaveCount(1);
@@ -50,6 +51,7 @@ test.describe('submenu', () => {
         const submenu = menu
             .topMenu()
             .locator('li.menu-submenu > ul.menu');
+        
         await menu.pressKey('l');
         await expect(page.locator(SUBMENU_SHOWN)).toHaveCount(1);
         await expect(submenu).toBeVisible();

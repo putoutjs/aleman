@@ -58,7 +58,8 @@ export const fix = ({path, menu, icon, name = ''}) => {
             setSubmenu(menuItem);
             menuItem.children.push(createMenu());
             
-            const elementPath = path.get('children').at(-1)
+            const elementPath = path.get('children')
+                .at(-1)
                 .get('children.3');
             
             fix({

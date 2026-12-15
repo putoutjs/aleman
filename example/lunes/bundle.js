@@ -1,5 +1,4 @@
 /* eslint-disable n/no-unpublished-import -- imports a generated browser bundle */
-
 import {createMenu} from '/dist/lunes.bundle.js';
 
 globalThis.window.__fired = [];

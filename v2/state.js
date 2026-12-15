@@ -2,6 +2,7 @@ export const createStore = (initial) => {
     let state = {
         ...initial,
     };
+    
     let listener = null;
     
     return {

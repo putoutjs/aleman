@@ -32,6 +32,7 @@ test('lunes: createMenu: returns show and hide', async (t) => {
     
     uninstall();
     const result = Object.keys(menu);
+    
     const expected = [
         'show',
         'hide',
@@ -50,6 +51,7 @@ test('lunes: createMenu: creates the hydrate element, the import map and the sty
     
     uninstall();
     const result = names(document).sort();
+    
     const expected = [
         'aleman-hydrate-menu',
         'aleman-importmap',
@@ -89,6 +91,7 @@ test('lunes: createMenu: the second menu reuses the import map and the style', a
     
     uninstall();
     const result = names(document).filter((name) => name.startsWith('aleman-') && !name.includes('hydrate'));
+    
     const expected = [
         'aleman-importmap',
         'aleman-menu-style',

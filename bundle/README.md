@@ -14,6 +14,7 @@ import {createMenu} from './dist/menos.bundle.js';
 const menu = await createMenu('workspace', {name: 'menu'}, {
     Open: () => console.log('Open'),
 });
+
 menu.show(100, 100);
 menu.hide();
 ```

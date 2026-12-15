@@ -17,6 +17,7 @@ test('nemo: addons: left', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
         options: {},
@@ -33,6 +34,7 @@ test('nemo: addons: left: leaf', (t) => {
     `;
     
     const state = parseState(from);
+    
     const result = listener({
         state,
         options: {},
@@ -74,6 +76,7 @@ test('nemo: addons: left: updateState parity', (t) => {
         state: parseState(from),
         options: {},
     });
+    
     const viaCommand = updateState('left', parseState(from));
     const result = printState(viaAddon);
     const expected = printState(viaCommand);

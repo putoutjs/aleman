@@ -18,7 +18,8 @@ export const filter = (path, {options}) => isArrayExpression(path.parentPath) &&
 
 export const fix = (path) => {
     const array = path.parentPath;
-    const properties = array.get('elements').at(-1)
+    const properties = array.get('elements')
+        .at(-1)
         .get('properties');
     
     if (!properties.length)

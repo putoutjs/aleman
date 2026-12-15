@@ -16,7 +16,9 @@ test('nemo: addons: escape', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({state});
+    const result = listener({
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -36,7 +38,9 @@ test('nemo: addons: escape: submenu', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({state});
+    const result = listener({
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -49,9 +53,11 @@ test('nemo: addons: escape: show false', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({state});
+    const result = listener({
+        state,
+    });
     
-    t.equal(result.show, false);
+    t.notOk(result.show);
     t.end();
 });
 
@@ -62,7 +68,9 @@ test('nemo: addons: escape: command hide', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({state});
+    const result = listener({
+        state,
+    });
     
     t.equal(result.command, 'hide');
     t.end();

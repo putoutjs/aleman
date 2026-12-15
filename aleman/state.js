@@ -35,11 +35,10 @@ export const createState = (state, {options, listener, stateName = 'aleman-state
     });
     
     const observer = new MutationObserver(fn);
-    const str = stringify(state, null, 4);
     
     // Do not pollute window.history
     // history[str] = true;
-    stateElement.textContent = str;
+    stateElement.textContent = stringify(state, null, 4);
     globalThis.alemanSync = fn;
     
     document.addEventListener('keydown', ({key}) => {

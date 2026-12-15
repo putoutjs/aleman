@@ -8,6 +8,7 @@ import {createVimParser} from '../../../aleman/vim.js';
 const noop = () => {};
 const addon = createItemClick('menu');
 const {filter, listener} = addon;
+
 const menu = {
     View: noop,
     Upload: {
@@ -22,10 +23,14 @@ for (const command of ['hide', 'show']) {
         ['Upload', false],
     ]) {
         test(`nemo: item-click: filter: ${command}: ${path}`, (t) => {
-            const state = createState({menu});
+            const state = createState({
+                menu,
+            });
+            
             state.command = command;
             state.show = command === 'show';
             const getMenuPath = stub().returns(path);
+            
             const result = filter({
                 event: {},
                 state,
@@ -42,12 +47,16 @@ for (const command of ['hide', 'show']) {
 }
 
 test('nemo: item-click: keydown leaves state unchanged', (t) => {
-    const state = createState({menu});
+    const state = createState({
+        menu,
+    });
     updateState('down', state);
     
     const expected = structuredClone(state);
     const result = emit(addon, {
-        event: {type: 'keydown'},
+        event: {
+            type: 'keydown',
+        },
         parseVim: createVimParser(),
         state,
         options: {
@@ -69,7 +78,10 @@ for (const path of ['View', 'Upload.drive']) {
                 drive: path === 'Upload.drive' ? fn : noop,
             },
         };
-        const state = createState({menu});
+        
+        const state = createState({
+            menu,
+        });
         
         updateState('down', state);
         
@@ -83,15 +95,24 @@ for (const path of ['View', 'Upload.drive']) {
         });
         await setTimeout(0);
         
-        t.deepEqual(fn.args, [[]]);
+        t.deepEqual(fn.args, [
+            
+            []
+            ,
+        ]);
         t.end();
     });
 }
 
 test('nemo: item-click: clears selection and hides open submenu', async (t) => {
-    const state = createState({menu});
+    const state = createState({
+        menu,
+    });
+    
     state.command = 'show';
-    updateState('down', state, {count: 2});
+    updateState('down', state, {
+        count: 2,
+    });
     updateState('right', state);
     
     const result = listener({
@@ -102,11 +123,15 @@ test('nemo: item-click: clears selection and hides open submenu', async (t) => {
             getMenuPath: stub().returns('Upload.drive'),
         },
     });
+    
     const expected = {
-        ...createState({menu}),
+        ...createState({
+            menu,
+        }),
         command: 'hide',
         show: false,
     };
+    
     await setTimeout(0);
     
     t.deepEqual(result, expected);
@@ -114,13 +139,19 @@ test('nemo: item-click: clears selection and hides open submenu', async (t) => {
 });
 
 test('nemo: item-click: beforeHide receives existing state before clearing', async (t) => {
-    const state = createState({menu});
+    const state = createState({
+        menu,
+    });
+    
     state.command = 'show';
-    updateState('down', state, {count: 2});
+    updateState('down', state, {
+        count: 2,
+    });
     updateState('right', state);
     
     const expected = structuredClone(state);
     const calls = [];
+    
     const beforeHide = stub((current) => {
         calls.push({
             sameState: current === state,
@@ -145,4 +176,3 @@ test('nemo: item-click: beforeHide receives existing state before clearing', asy
     }]);
     t.end();
 });
-

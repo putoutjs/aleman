@@ -39,9 +39,7 @@ export const traverse = ({push, options}) => ({
         if (!hasDataName(path.parentPath, name))
             return;
         
-        const children = path.parentPath
-            .get('children')
-            .filter(isJSXElement);
+        const children = path.parentPath.get('children').filter(isJSXElement);
         
         for (const child of children) {
             if (containsClassName(child, SELECTED))

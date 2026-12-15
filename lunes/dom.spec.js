@@ -30,6 +30,7 @@ test('lunes: dom: createHydrate: creates the section with hidden ul', (t) => {
         html: section.innerHTML,
         inBody: document.elements.includes(section),
     };
+    
     const expected = {
         name: 'aleman-hydrate-menu',
         html: '<ul data-name="menu" class="menu menu-hidden"></ul>',
@@ -89,6 +90,7 @@ test('lunes: dom: addStyleLink: adds one link', (t) => {
         rel: link.rel,
         href: link.href.endsWith('/lunes/menu.css'),
     };
+    
     const expected = {
         count: 1,
         rel: 'stylesheet',

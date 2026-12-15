@@ -16,7 +16,10 @@ test('nemo: addons: j', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({count: 1, state});
+    const result = listener({
+        count: 1,
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -34,7 +37,10 @@ test('nemo: addons: j: no selection', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({count: 1, state});
+    const result = listener({
+        count: 1,
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -54,7 +60,10 @@ test('nemo: addons: j: count', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({count: 2, state});
+    const result = listener({
+        count: 2,
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -72,7 +81,10 @@ test('nemo: addons: j: last', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({count: 1, state});
+    const result = listener({
+        count: 1,
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -93,21 +105,33 @@ test('nemo: addons: j: infiniteScroll', (t) => {
         ...parseState(from),
         infiniteScroll: true,
     };
-    const result = listener({count: 1, state});
+    
+    const result = listener({
+        count: 1,
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
 });
 
 test('nemo: addons: j: filter: show', (t) => {
-    const result = filter({state: {show: true}});
+    const result = filter({
+        state: {
+            show: true,
+        },
+    });
     
     t.ok(result);
     t.end();
 });
 
 test('nemo: addons: j: filter: hidden', (t) => {
-    const result = filter({state: {show: false}});
+    const result = filter({
+        state: {
+            show: false,
+        },
+    });
     
     t.notOk(result);
     t.end();

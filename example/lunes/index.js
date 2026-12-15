@@ -14,6 +14,7 @@ const hook = (name, value) => (...args) => {
 };
 
 let resolveMenu = null;
+
 const menuReady = new Promise((resolve) => {
     resolveMenu = resolve;
 });

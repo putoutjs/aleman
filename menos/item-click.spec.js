@@ -7,7 +7,11 @@ import {
 } from './item-click.js';
 import {enter} from './enter.js';
 
-for (const [name, element] of [['label', {dataset: {menuPath: 'hello'}}], ['item', {dataset: {}, querySelector: () => ({dataset: {menuPath: 'hello'}})}], ['empty item', {dataset: {}, querySelector: () => null}]]) {
+for (const [name, element] of [
+    ['label', {dataset: {menuPath: 'hello'}}],
+    ['item', {dataset: {}, querySelector: () => ({dataset: {menuPath: 'hello'}})}],
+    ['empty item', {dataset: {}, querySelector: () => null}],
+]) {
     test(`menos: item click filter: ${name}`, (t) => {
         const original = globalThis.document;
         const points = [];
@@ -27,7 +31,8 @@ for (const [name, element] of [['label', {dataset: {menuPath: 'hello'}}], ['item
                     clientY: 20,
                 },
                 options: {
-                    menu: {hello() {},
+                    menu: {
+                        hello() {},
                     },
                 },
             });
@@ -38,6 +43,7 @@ for (const [name, element] of [['label', {dataset: {menuPath: 'hello'}}], ['item
             accepted,
             points,
         };
+        
         const expected = {
             accepted: name !== 'empty item',
             points: [

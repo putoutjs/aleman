@@ -8,6 +8,7 @@ export const createState = (overrides = {}) => {
         infiniteScroll = false,
         show = true,
     } = overrides;
+    
     return {
         name,
         infiniteScroll,

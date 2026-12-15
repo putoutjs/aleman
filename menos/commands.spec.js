@@ -102,7 +102,8 @@ test('menos: commands: esc: closes submenu', (t) => {
         command: 'hide',
         selected: [UNSELECTED, UNSELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -225,7 +226,8 @@ test('menos: commands: down: submenu: moves to next child', (t) => {
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, true],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, SELECTED],
         ],
     };
@@ -252,7 +254,8 @@ test('menos: commands: down: submenu: last child: stays', (t) => {
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, true],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, SELECTED],
         ],
     };
@@ -280,7 +283,8 @@ test('menos: commands: down: submenu: last child: infiniteScroll: wraps', (t) =>
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, true],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [SELECTED, UNSELECTED],
         ],
     };
@@ -411,7 +415,8 @@ test('menos: commands: up: closes submenu of current', (t) => {
         command: undefined,
         selected: [SELECTED, UNSELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -487,7 +492,8 @@ test('menos: commands: right: opens submenu', (t) => {
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, true],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -534,7 +540,8 @@ test('menos: commands: right: no selection: noop', (t) => {
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -561,7 +568,8 @@ test('menos: commands: left: closes submenu', (t) => {
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -613,7 +621,8 @@ test('menos: commands: left: no selection: resets navigation', (t) => {
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -664,7 +673,8 @@ test('menos: commands: gg: closes submenus', (t) => {
         command: undefined,
         selected: [SELECTED, UNSELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -734,7 +744,8 @@ test('menos: commands: shift-g: closes submenus', (t) => {
         command: undefined,
         selected: [UNSELECTED, SELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -782,7 +793,8 @@ test('menos: commands: reset: clears selection, keeps menu shown', (t) => {
         command: undefined,
         selected: [UNSELECTED, UNSELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };
@@ -864,7 +876,8 @@ test('menos: commands: hide: hides menu', (t) => {
         command: 'hide',
         selected: [UNSELECTED, UNSELECTED],
         submenus: [undefined, false],
-        submenuSelected: [undefined,
+        submenuSelected: [
+            undefined,
             [UNSELECTED, UNSELECTED],
         ],
     };

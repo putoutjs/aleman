@@ -8,7 +8,9 @@ export default {
         ...project,
         use: {
             ...project.use,
-            launchOptions: {executablePath},
+            launchOptions: {
+                executablePath,
+            },
         },
     })),
 };

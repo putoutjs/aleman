@@ -35,7 +35,7 @@ test('aleman: render', (t) => {
         include: () => [
             'JSXElement',
         ],
-        fix: (path) => remove(path),
+        fix: remove,
     };
     
     const render = createRender(html, {

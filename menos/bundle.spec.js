@@ -61,12 +61,14 @@ for (const legacy of [true, false]) {
         
         try {
             const menu = {
-                hello() {
-                },
+                hello() {},
             };
-            const component = legacy ? createMenu('workspace', {}, menu) : createMenu('workspace', {
-                menu,
-            });
+            
+            const component = legacy
+                ? createMenu('workspace', {}, menu)
+                : createMenu('workspace', {
+                    menu,
+                });
             
             // A second instance must reuse the stylesheet.
             createMenu('workspace');
@@ -82,6 +84,7 @@ for (const legacy of [true, false]) {
             globalThis.document = original;
         }
         const css = readFileSync(new URL('../nemo/menu.css', import.meta.url), 'utf8');
+        
         const expected = {
             names: ['hello'],
             styles: 1,

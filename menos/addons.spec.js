@@ -105,6 +105,7 @@ for (const [name, show, inside, expected] of [[
                 closest: () => inside,
             },
         };
+        
         const result = addon.filter({
             event,
             state: {
@@ -162,6 +163,7 @@ test('menos: context menu: hook receives coordinates and current state', (t) => 
         },
     });
     const result = calls;
+    
     const expected = [{
         index: 2,
         x: 40,

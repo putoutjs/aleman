@@ -69,7 +69,8 @@ export const findRoot = (path) => path.findParent((current) => {
     return isArrayExpression(current) && isExpressionStatement(current.parentPath);
 });
 
-export const rootProperties = (root) => root.get('elements').at(-1)
+export const rootProperties = (root) => root.get('elements')
+    .at(-1)
     .get('properties');
 
 export function setCursor(path) {

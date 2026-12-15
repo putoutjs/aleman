@@ -48,9 +48,7 @@ export const traverse = ({options, push}) => ({
         if (!hasDataName(path.parentPath, 'menu'))
             return;
         
-        const children = path.parentPath
-            .get('children')
-            .filter(isJSXElement);
+        const children = path.parentPath.get('children').filter(isJSXElement);
         
         const prev = children[submenuIndex - 1];
         const current = children[submenuIndex];

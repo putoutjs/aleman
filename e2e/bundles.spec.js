@@ -5,12 +5,17 @@ const openBundlePage = async (page, url) => {
     
     page.on('pageerror', (error) => errors.push(error.message));
     await page.route('**/*', (route) => {
-        const {hostname} = new URL(route.request().url());
+        const {hostname} = new URL(route
+            .request()
+            .url());
         
         if (hostname === 'localhost')
             return route.continue();
         
-        errors.push(`Unexpected remote request: ${route.request().url()}`);
+        errors.push(`Unexpected remote request: ${route
+            .request()
+            .url()}`);
+        
         return route.abort();
     });
     await page.goto(url);
@@ -24,8 +29,12 @@ const clickHello = async (page) => {
     
     await page.evaluate(() => globalThis.__menu.show(100, 100));
     await expect(ul).toBeVisible();
-    await ul.locator('label[data-menu-path="hello"]').click();
-    await expect.poll(() => page.evaluate(() => globalThis.__fired)).toEqual(['hello']);
+    await ul
+        .locator('label[data-menu-path="hello"]')
+        .click();
+    await expect
+        .poll(() => page.evaluate(() => globalThis.__fired))
+        .toEqual(['hello']);
     await expect(ul).toBeHidden();
     await page.evaluate(() => globalThis.__menu.show(100, 100));
     await expect(ul).toBeVisible();

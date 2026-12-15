@@ -374,6 +374,7 @@ test('listen: scoped: event inside of the target is emitted', async (t) => {
     
     const {value} = await iterator.next();
     const result = [value[0], preventDefault.called];
+    
     const expected = [
         ['show'],
         true,

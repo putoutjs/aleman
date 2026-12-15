@@ -28,7 +28,14 @@ export const createComponent = (element, {template, rules, commands, addons = []
         
         if (changed) {
             element.innerHTML = html;
-            wireAddons(namedAddons, {store, commands, options, vim, element, document});
+            wireAddons(namedAddons, {
+                store,
+                commands,
+                options,
+                vim,
+                element,
+                document,
+            });
         }
         
         listener?.(current);

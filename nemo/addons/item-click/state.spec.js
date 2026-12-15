@@ -5,11 +5,17 @@ import {createItemClick} from './item-click.js';
 const noop = () => {};
 
 const activate = () => {
-    const menu = {hello: noop};
-    const state = createState({menu});
+    const menu = {
+        hello: noop,
+    };
+    const state = createState({
+        menu,
+    });
+    
     updateState('down', state);
     
     const {listener} = createItemClick('menu');
+    
     return listener({
         event: {},
         state,
@@ -23,7 +29,7 @@ const activate = () => {
 test('nemo: item-click: hides state', (t) => {
     const result = activate();
     
-    t.equal(result.show, false);
+    t.notOk(result.show);
     t.end();
 });
 

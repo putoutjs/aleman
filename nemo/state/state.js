@@ -187,6 +187,7 @@ function edge(state, index) {
 
 function moveSubmenu(state, step, {infiniteScroll}) {
     const submenu = state.items[state.index]?.submenu;
+    
     if (!submenu?.items.length)
         return state;
     
@@ -208,7 +209,9 @@ function moveSubmenu(state, step, {infiniteScroll}) {
 
 function down(state, {infiniteScroll}) {
     if (state.insideSubmenu)
-        return moveSubmenu(state, 1, {infiniteScroll});
+        return moveSubmenu(state, 1, {
+            infiniteScroll,
+        });
     
     let {index, items} = state;
     const current = items[index];

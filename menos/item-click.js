@@ -30,6 +30,7 @@ export const runByIndex = (state, options) => {
         submenuIndex,
         insideSubmenu,
     } = state;
+    
     const {menu} = options;
     const fn = values(menu)[index];
     const current = isObject(fn) && insideSubmenu ? values(fn)[submenuIndex] : fn;

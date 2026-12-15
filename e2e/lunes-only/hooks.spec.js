@@ -61,6 +61,7 @@ test.describe('hooks', () => {
             .toEqual(['hello']);
         
         const result = await hooksOf(page);
+        
         const expected = [
             'beforeShow',
             'afterShow',

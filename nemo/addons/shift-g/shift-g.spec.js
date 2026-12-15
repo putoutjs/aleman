@@ -16,7 +16,9 @@ test('nemo: addons: shift-g', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({state});
+    const result = listener({
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -34,7 +36,9 @@ test('nemo: addons: shift-g: no selection', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({state});
+    const result = listener({
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
@@ -54,21 +58,31 @@ test('nemo: addons: shift-g: submenu', (t) => {
     `;
     
     const state = parseState(from);
-    const result = listener({state});
+    const result = listener({
+        state,
+    });
     
     t.equal(printState(result), to);
     t.end();
 });
 
 test('nemo: addons: shift-g: filter: show', (t) => {
-    const result = filter({state: {command: 'show'}});
+    const result = filter({
+        state: {
+            command: 'show',
+        },
+    });
     
     t.ok(result);
     t.end();
 });
 
 test('nemo: addons: shift-g: filter: hide', (t) => {
-    const result = filter({state: {command: 'hide'}});
+    const result = filter({
+        state: {
+            command: 'hide',
+        },
+    });
     
     t.notOk(result);
     t.end();

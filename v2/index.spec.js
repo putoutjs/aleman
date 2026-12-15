@@ -345,6 +345,7 @@ test('v2: createComponent: run invokes a known command', (t) => {
     const {component} = createComponentWith({
         show: false,
     });
+    
     component.run({}, 'show');
     const {show} = component.getState();
     
@@ -356,6 +357,7 @@ test('v2: createComponent: run ignores an unknown command', (t) => {
     const {component} = createComponentWith({
         show: false,
     });
+    
     component.run({}, 'missing');
     const {show} = component.getState();
     
