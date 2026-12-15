@@ -1,8 +1,10 @@
 import {test, expect} from '@playwright/test';
 import {createMenuHelper} from '../helpers/menu.js';
 
-const extractId = ([name]) => name;
-const hooksOf = (page) => page.evaluate(() => globalThis.__hooks.map(extractId));
+const hooksOf = (page) => page.evaluate(() => {
+    const extractId = ([name]) => name;
+    return globalThis.__hooks.map(extractId);
+});
 
 test.describe('hooks', () => {
     test('show and hide call the hooks', async ({page}) => {
