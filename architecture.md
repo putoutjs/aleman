@@ -4,7 +4,7 @@
 implementations of the same context menu in one repository, what each one
 actually got right, and what it cost.*
 
----
+***
 
 ## Why does one package contain four menus?
 
@@ -49,7 +49,7 @@ representation at all; it rebuilt the *layering* instead, as a proof-of-concept
 for a new internal framework (`v2`). Below is each stop on that path, in
 detail.
 
----
+***
 
 ## 1. `menu` — the original
 
@@ -64,7 +64,10 @@ export const initState = ({name = 'menu'}) => ({
     submenuIndex: 0,
     showSubmenu: false,
     index: -1,
-    position: {x: 0, y: 20},
+    position: {
+        x: 0,
+        y: 20,
+    },
 });
 ```
 
@@ -89,13 +92,23 @@ enforces that it only reads what it's supposed to read:
 export const keys = ['ArrowDown'];
 export const filter = ({state}) => state.command === 'show';
 export const listener = ({state, options}) => {
-    let {index, insideSubmenu, submenuIndex} = state;
+    let {
+        index,
+        insideSubmenu,
+        submenuIndex,
+    } = state;
     const {menu, infiniteScroll} = options;
     const n = Object.keys(menu).length - 1;
+    
     if (!insideSubmenu && (infiniteScroll && index === n || index < n))
         ++index;
+    
     // …20 more lines of index arithmetic…
-    return {index, submenuIndex, showSubmenu};
+    return {
+        index,
+        submenuIndex,
+        showSubmenu,
+    };
 };
 ```
 
@@ -111,7 +124,7 @@ index), which means the surface area for a bug is every single addon file,
 not one shared module. It works, but it does not scale to someone unfamiliar
 with the codebase making a safe change on their first try.
 
----
+***
 
 ## 2. `nemo` — the missing link
 
@@ -124,14 +137,18 @@ testing a UI that otherwise mutates in place.
 // nemo/state/print-state.js
 export const printState = ({items}) => {
     const result = [];
+    
     for (const {selected, name, submenu} of items) {
         const mark = selected ? '+' : '-';
-        const suffix = submenu ? (submenu.show ? '>' : '*') : '';
+        const suffix = submenu ? submenu.show ? '>' : '*' : '';
+        
         result.push(`${mark}${name}${suffix}`);
+        
         if (submenu?.show)
             for (const {selected, name} of submenu.items)
                 result.push(`    ${selected ? '+' : '-'}${name}`);
     }
+    
     return result.join('\n');
 };
 ```
@@ -157,7 +174,7 @@ coupling problem) is identical to `menu`'s. `nemo` is valuable mainly as
 building a parser for it from scratch, and it is the direct ancestor of the
 idea `lunes` runs with.
 
----
+***
 
 ## 3. `lunes` — text-state, taken all the way
 
@@ -171,7 +188,9 @@ general-purpose parser for a much richer text format — JavaScript?*
 ['on', 'no-cursor', {
     'View': 'cursor',
     'Upload To Cloud': null,
-    'New': ['off', {File: null}],
+    'New': ['off', {
+        File: null,
+    }],
 }];
 ```
 
@@ -215,8 +234,11 @@ still-JS, still-conditional `filter`:
 ```js
 // menos/down.js — a step forward from menu/nemo, but still code
 export const filter = ({event, vim}) => {
-    if (event.key === 'ArrowDown') return true;
+    if (event.key === 'ArrowDown')
+        return true;
+    
     const [command] = vim(event);
+    
     return command === 'j';
 };
 ```
@@ -252,7 +274,7 @@ size, but that size buys the richest hook surface, a parser/printer that is
 someone else's well-tested problem, and (now) the cleanest possible
 actions layer. The debugging tax is real; it is the price of reuse.
 
----
+***
 
 ## 4. `menos` — a parallel branch: fixing the *layers*, not the *state*
 
@@ -280,14 +302,17 @@ rules  {name: putout rule}              ← pure transform, JSX in → JSX out
 
 ```js
 // menos/down.js — declares the trigger, nothing else
-export const keys = ['ArrowDown', 'j'];
+export const keys = [
+    'ArrowDown',
+    'j',
+];
 export const filter = ({event, vim}) => event.key === 'ArrowDown' || vim(event)[0] === 'j';
 export const command = 'down';
 ```
 
 ```js
 // menos/commands.js — pure function, no DOM, no imports of other layers
-export const down = (state) => ({ /* … */ });
+export const down = (state) => ({/* … */});
 ```
 
 This is a real improvement over `menu`/`nemo`'s addon files: the *logic* for
@@ -304,23 +329,23 @@ re-export"*), and this package's own e2e suite currently has a known-flaky
 of the work in this document. Treat `menos` as the architecture to watch,
 not (yet) the one to depend on in production.
 
----
+***
 
 ## Side by side
 
-| | `menu` | `nemo` | `menos` | `lunes` |
-|---|---|---|---|---|
-| State representation | mutable object | hand-rolled string DSL | mutable object (via `v2` store) | string of **Putout** source code |
-| Parser/printer | n/a | hand-written, bespoke | n/a | reused from Putout's own engine |
-| Addon/action layer | JS, logic inline | JS, logic inline | JS, declarative (`keys`/`filter`/`command`) | **JSON, zero code** |
-| Click resolution | coordinate (`elementFromPoint`) | coordinate | — | event bubbling (`closest`) — the source of the regression |
-| Lifecycle hooks | 2 | 2 | — | **7**, strict (`false`-only cancel) |
-| Files / LOC (excl. tests) | 33 / ~1,410 | 27 / ~1,025 | 17 / ~637 (+231 shared `v2`) | 39 / ~1,461 |
-| Maturity | production, years in Cloud Commander | superseded by `lunes` | forming, POC for `v2` | production, now the cloudcmd default |
-| Best property | simplicity, proven | state-as-text (early proof) | strict layering, pure functions | **data-only actions**, richest hooks |
-| Worst property | logic duplicated per addon | hand-rolled parser to maintain | framework still settling | extra abstraction layer to debug through |
+|                           | `menu`                               | `nemo`                         | `menos`                                     | `lunes`                                                   |
+|---------------------------|--------------------------------------|--------------------------------|---------------------------------------------|-----------------------------------------------------------|
+| State representation      | mutable object                       | hand-rolled string DSL         | mutable object (via `v2` store)             | string of **Putout** source code                          |
+| Parser/printer            | n/a                                  | hand-written, bespoke          | n/a                                         | reused from Putout's own engine                           |
+| Addon/action layer        | JS, logic inline                     | JS, logic inline               | JS, declarative (`keys`/`filter`/`command`) | **JSON, zero code**                                       |
+| Click resolution          | coordinate (`elementFromPoint`)      | coordinate                     | —                                           | event bubbling (`closest`) — the source of the regression |
+| Lifecycle hooks           | 2                                    | 2                              | —                                           | **7**, strict (`false`-only cancel)                       |
+| Files / LOC (excl. tests) | 33 / ~1,410                          | 27 / ~1,025                    | 17 / ~637 (+231 shared `v2`)                | 39 / ~1,461                                               |
+| Maturity                  | production, years in Cloud Commander | superseded by `lunes`          | forming, POC for `v2`                       | production, now the cloudcmd default                      |
+| Best property             | simplicity, proven                   | state-as-text (early proof)    | strict layering, pure functions             | **data-only actions**, richest hooks                      |
+| Worst property            | logic duplicated per addon           | hand-rolled parser to maintain | framework still settling                    | extra abstraction layer to debug through                  |
 
----
+***
 
 ## Takeaways
 

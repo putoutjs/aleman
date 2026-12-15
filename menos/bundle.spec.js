@@ -2,6 +2,8 @@ import {registerHooks} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {test} from 'supertape';
 
+const extractName = ({name}) => name;
+
 // Match Rspack's asset/source rule without changing the production entry.
 const hooks = registerHooks({
     load(url, context, nextLoad) {
@@ -76,7 +78,7 @@ for (const legacy of [true, false]) {
                 names: component
                     .getState()
                     .items
-                    .map(({name}) => name),
+                    .map(extractName),
                 styles: document.styles.length,
                 css: document.styles[0].textContent,
             };
